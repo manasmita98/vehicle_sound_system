@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Incident Reports 🚨</h2>
+
+<table border="1">
+    <tr>
+        <th>Audio</th>
+        <th>Incident Type</th>
+        <th>Sound Type</th>
+        <th>Date</th>
+    </tr>
+
+    {% for i in incidents %}
+    <tr>
+        <td>
+            <audio controls>
+                <source src="{{ i.sound.audio_file.url }}">
+            </audio>
+        </td>
+        <td>{{ i.incident_type }}</td>
+        <td>{{ i.sound.sound_type }}</td>
+        <td>{{ i.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>All Sound Records 🎵</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Audio</th>
+        <th>Sound Type</th>
+        <th>Intensity</th>
+        <th>Location</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for record in records %}
+    <tr>
+        <td>
+            <audio controls>
+                <source src="{{ record.audio_file.url }}">
+                Your browser does not support audio.
+            </audio>
+        </td>
+        <td>{{ record.sound_type }}</td>
+        <td>{{ record.intensity }}</td>
+        <td>{{ record.location }}</td>
+        <td>{{ record.created_at }}</td>
+        <td>
+            <a href="{% url 'delete_record' record.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6">No records found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

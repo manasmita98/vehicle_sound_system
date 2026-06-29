@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Analytics Dashboard 📊</h2>
+
+<!-- Summary -->
+<p><strong>Total Records:</strong> {{ total }}</p>
+<p><strong>Most Common Sound:</strong> {{ most_common }}</p>
+
+<hr>
+
+<!-- Filters -->
+<h3>Filter Data</h3>
+<form method="GET">
+    <label>Sound Type:</label>
+    <input type="text" name="sound_type" placeholder="horn / crash / engine">
+
+    <label>Location:</label>
+    <input type="text" name="location" placeholder="Enter location">
+
+    <button type="submit">Apply Filter</button>
+</form>
+
+<hr>
+
+<!-- Chart -->
+<h3>Sound Distribution Chart</h3>
+
+{% if chart %}
+    <img src="/{{ chart }}" width="600">
+{% else %}
+    <p>No data available to display chart</p>
+{% endif %}
+
+{% endblock %}
